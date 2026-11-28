@@ -1,327 +1,706 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Gerador Código | Poker de Quinta - Rebuys & Add-ons</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aniversário Flávia e Renato - 5 Anos</title>
+    <!-- Fontes divertidas do Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Segoe UI', 'Anton', Roboto, system-ui, sans-serif; background: linear-gradient(135deg, #0a2a1a 0%, #051a0e 100%); min-height: 100vh; padding: 20px; }
-        .container { max-width: 1500px; margin: 0 auto; }
-        .header { text-align: center; margin-bottom: 30px; padding: 20px 0; }
-        .logo { display: flex; justify-content: center; align-items: center; margin-bottom: 15px; }
-        .logo img { max-width: 180px; height: auto; filter: drop-shadow(0 0 10px rgba(0,0,0,0.3)); }
-        .title { text-align: center; color: #ffd700; font-size: 2em; margin-top: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); letter-spacing: 2px; }
-        .subtitle { text-align: center; color: #aaa; font-size: 0.85em; margin-top: 8px; }
-        .main-content { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-        .card { background: rgba(0,0,0,0.85); border-radius: 20px; padding: 22px; border: 1px solid #ffd700; box-shadow: 0 12px 28px rgba(0,0,0,0.5); backdrop-filter: blur(2px); }
-        .card-title { font-size: 1.3rem; color: #ffd700; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #ffd700; display: flex; justify-content: space-between; align-items: center; letter-spacing: 0.5px; }
-        .btn { background: #ffd700; color: #1a1a2e; border: none; padding: 10px 20px; border-radius: 40px; cursor: pointer; font-weight: bold; margin-right: 10px; margin-top: 10px; transition: all 0.2s ease; font-size: 13px; box-shadow: 0 2px 6px rgba(0,0,0,0.3); }
-        .btn:hover { transform: translateY(-2px); background: #ffed4a; box-shadow: 0 6px 12px rgba(0,0,0,0.4); }
-        .btn-primary { background: #ffd700; color: #1a1a2e; }
-        .btn-success { background: #2e7d32; color: white; }
-        .btn-danger { background: #c62828; color: white; }
-        .btn-info { background: #0d47a1; color: white; }
-        .csv-area textarea { width: 100%; height: 200px; background: #0a0a0a; border: 1px solid #ffd700; color: #b9ffb9; padding: 12px; font-family: 'Courier New', monospace; font-size: 12px; border-radius: 14px; resize: vertical; }
-        .rake-config { background: rgba(0,0,0,0.6); border-radius: 16px; padding: 15px 18px; margin-top: 20px; margin-bottom: 10px; }
-        .rake-config label { color: #ffd700; font-weight: bold; display: block; margin-bottom: 8px; }
-        .rake-config input { width: 100%; padding: 12px; background: #0a0a0a; border: 1px solid #ffd700; color: #fff; border-radius: 12px; font-size: 16px; }
-        .players-list { max-height: 420px; overflow-y: auto; margin-top: 15px; padding-right: 5px; }
-        .player-card { background: rgba(255,255,255,0.05); border-radius: 14px; padding: 12px 16px; margin-bottom: 10px; transition: all 0.2s; border-left: 4px solid #ffd700; }
-        .player-card.best-hand { border-left-color: #ff44cc; background: rgba(255, 68, 204, 0.12); box-shadow: 0 0 8px rgba(255,68,204,0.4); }
-        .player-name { font-weight: bold; color: #ffd700; font-size: 1.05rem; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; }
-        .profile-badge { font-size: 0.7rem; background: #ffd700; color: #000; padding: 3px 12px; border-radius: 30px; margin-left: 12px; }
-        .profile-badge.best-hand { background: #ff44cc; color: white; animation: pulseGlow 1.6s infinite; }
-        @keyframes pulseGlow { 0% { opacity: 0.7; text-shadow: 0 0 0px white; } 100% { opacity: 1; text-shadow: 0 0 4px magenta; } }
-        .player-controls { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
-        .control-group { display: flex; align-items: center; gap: 10px; background: rgba(0,0,0,0.6); padding: 5px 14px; border-radius: 40px; }
-        .control-group label { color: #ddd; font-size: 13px; font-weight: 500; }
-        .control-group button { background: #2c7a47; color: white; border: none; width: 28px; height: 28px; border-radius: 30px; cursor: pointer; font-weight: bold; font-size: 16px; transition: 0.1s; }
-        .control-group button.minus { background: #b33; }
-        .control-group span { color: #ffd966; font-weight: bold; min-width: 32px; text-align: center; font-size: 16px; }
-        .total-summary { margin-bottom: 15px; padding: 10px 15px; background: linear-gradient(90deg, #00000066, #1f3b1f66); border-radius: 40px; text-align: center; font-weight: bold; font-size: 0.9rem; }
-        pre { background: #0b0f0b; padding: 18px; border-radius: 16px; overflow-x: auto; font-size: 9.5px; max-height: 600px; overflow-y: auto; color: #b7ffb7; font-family: 'Consolas', 'Courier New', monospace; margin-top: 20px; border: 1px solid #ffd70055; white-space: pre-wrap; word-wrap: break-word; word-break: break-all; }
-        .status { margin-top: 12px; padding: 10px; border-radius: 40px; text-align: center; font-size: 13px; font-weight: 500; }
-        .status.success { background: #1f5f2c; color: white; }
-        .status.error { background: #a12222; color: white; }
-        .status.info { background: #0a4c6e; color: white; }
-        .btn-group { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
-        .best-hand-selector { background: rgba(255,68,204,0.18); border: 1px solid #ff44cc; border-radius: 20px; padding: 16px; margin-bottom: 20px; }
-        .best-hand-selector label { color: #ff99ee; font-weight: bold; display: block; margin-bottom: 8px; }
-        .best-hand-selector select { width: 100%; padding: 12px; background: #111; border: 1px solid #ff44cc; color: #ffd966; border-radius: 30px; font-weight: bold; cursor: pointer; }
-        @media (max-width: 780px) { .main-content { grid-template-columns: 1fr; } .card { padding: 18px; } }
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #1e2a1a; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb { background: #ffd700; border-radius: 4px; }
+        /* --- VARIÁVEIS DE COR --- */
+        :root {
+            --rosa-gaby: #ff9a9e;
+            --azul-toy: #a1c4fd;
+            --amarelo-estrela: #ffd700;
+            --roxo-magico: #9370db;
+            --texto-escuro: #333;
+            --branco: #ffffff;
+        }
+
+        /* --- RESET E ESTILOS GERAIS --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, var(--rosa-gaby) 50%, var(--azul-toy) 50%);
+            color: var(--texto-escuro);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- ANIMAÇÃO DE FUNDO (BRILHOS E FLUTUANTES) --- */
+        .background-animations {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-emoji {
+            position: absolute;
+            font-size: 2rem;
+            animation: floatUp 10s linear infinite;
+            opacity: 0.6;
+            filter: drop-shadow(0 0 5px rgba(255,255,255,0.8));
+        }
+
+        .floating-emoji:nth-child(1) { left: 10%; animation-duration: 8s; animation-delay: 0s; }
+        .floating-emoji:nth-child(2) { left: 25%; animation-duration: 12s; animation-delay: 2s; font-size: 1.5rem; }
+        .floating-emoji:nth-child(3) { left: 50%; animation-duration: 9s; animation-delay: 4s; font-size: 2.5rem; }
+        .floating-emoji:nth-child(4) { left: 75%; animation-duration: 11s; animation-delay: 1s; }
+        .floating-emoji:nth-child(5) { left: 90%; animation-duration: 10s; animation-delay: 5s; font-size: 1.8rem; }
+        .floating-emoji:nth-child(6) { left: 35%; animation-duration: 14s; animation-delay: 3s; font-size: 1.2rem; }
+        .floating-emoji:nth-child(7) { left: 65%; animation-duration: 7s; animation-delay: 6s; }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: var(--branco);
+            border-radius: 50%;
+            box-shadow: 0 0 10px 3px var(--amarelo-estrela);
+            animation: twinkle 2s infinite alternate;
+        }
+
+        .sparkle:nth-child(8) { top: 15%; left: 20%; animation-delay: 0s; }
+        .sparkle:nth-child(9) { top: 40%; left: 80%; animation-delay: 0.5s; }
+        .sparkle:nth-child(10) { top: 70%; left: 15%; animation-delay: 1s; }
+        .sparkle:nth-child(11) { top: 85%; left: 70%; animation-delay: 1.5s; }
+        .sparkle:nth-child(12) { top: 25%; left: 60%; animation-delay: 0.2s; }
+
+        @keyframes twinkle {
+            0% { transform: scale(0.5); opacity: 0.3; }
+            100% { transform: scale(1.5); opacity: 1; }
+        }
+
+        /* --- CONTAINER PRINCIPAL --- */
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* --- HEADER / HERO --- */
+        header {
+            text-align: center;
+            padding: 2rem 1rem;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .titulo-principal {
+            font-size: 3.5rem;
+            background: linear-gradient(45deg, #fff, var(--amarelo-estrela), #fff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 3s linear infinite;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.2));
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        .subtitulo {
+            font-size: 2.5rem;
+            color: var(--branco);
+            text-shadow: 2px 2px 4px var(--roxo-magico);
+            margin-bottom: 1.5rem;
+        }
+
+        /* =========================================
+           NOVO CARD DE DETALHES (ESTILO CONVITE)
+           ========================================= */
+        .card-detalhes {
+            background: rgba(255, 255, 255, 0.85); /* Efeito de vidro */
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            width: 90%;
+            max-width: 420px;
+            margin: 0 auto;
+            box-shadow: 0 15px 35px rgba(147, 112, 219, 0.3), 0 0 20px rgba(255, 215, 0, 0.4);
+            border: 4px solid var(--branco);
+            overflow: hidden;
+            position: relative;
+            animation: floatCard 4s ease-in-out infinite;
+        }
+
+        @keyframes floatCard {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .card-header {
+            background: linear-gradient(45deg, var(--roxo-magico), #ff69b4);
+            padding: 15px;
+            text-align: center;
+            border-bottom: 3px dashed rgba(255,255,255,0.5);
+        }
+
+        .card-header h3 {
+            color: var(--branco);
+            font-size: 1.4rem;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+            letter-spacing: 1px;
+        }
+
+        .card-body {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            background: #ffffff;
+            padding: 12px 15px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+            border-left: 5px solid var(--roxo-magico);
+        }
+
+        .info-item:hover {
+            transform: scale(1.02);
+        }
+
+        .info-item:nth-child(2) { border-left-color: #ff69b4; } /* Cor diferente para cada */
+        .info-item:nth-child(3) { border-left-color: var(--amarelo-estrela); }
+
+        .icon-box {
+            font-size: 1.8rem;
+            margin-right: 15px;
+            background: #f0f0f0;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .info-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-text .label {
+            font-size: 0.85rem;
+            color: #888;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .info-text .value {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--texto-escuro);
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .info-text .value.destaque {
+            color: #d32f2f;
+        }
+
+        .card-footer {
+            background: rgba(255, 215, 0, 0.2);
+            padding: 10px;
+            text-align: center;
+            font-weight: 800;
+            color: #d32f2f;
+            font-size: 1rem;
+            border-top: 2px dashed var(--amarelo-estrela);
+        }
+        /* ========================================= */
+
+        /* --- FOTO DO CONVITE --- */
+        .foto-convite-container {
+            width: 90%;
+            max-width: 500px;
+            margin: 2rem auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+            border: 6px solid var(--branco);
+            transform: rotate(-1deg);
+            transition: transform 0.3s;
+        }
+
+        .foto-convite-container:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+
+        .foto-convite {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* --- SEÇÃO DE FORMULÁRIO --- */
+        .container-formulario {
+            background: var(--branco);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            width: 90%;
+            max-width: 500px;
+            margin: 0 auto 2rem auto;
+            border-top: 8px solid var(--amarelo-estrela);
+        }
+
+        .container-formulario h2 {
+            color: var(--roxo-magico);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--texto-escuro);
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="tel"] {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: 'Nunito', sans-serif;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--roxo-magico);
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #f0f0f0;
+            padding: 0.8rem 1.2rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s;
+            flex: 1;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .radio-label input {
+            transform: scale(1.2);
+            cursor: pointer;
+        }
+
+        .radio-label:hover {
+            background: #e0e0e0;
+        }
+
+        button.btn-confirmar {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(45deg, var(--roxo-magico), #7b68ee);
+            color: var(--branco);
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-top: 1rem;
+        }
+
+        button.btn-confirmar:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+
+        button.btn-confirmar:active {
+            transform: translateY(0);
+        }
+
+        .mensagem-sucesso {
+            display: none;
+            background: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+            text-align: center;
+            font-weight: bold;
+            border: 2px solid #c3e6cb;
+        }
+
+        /* --- SEÇÃO LOCALIZAÇÃO --- */
+        .localizacao {
+            text-align: center;
+            margin: 1rem auto 3rem auto;
+            padding: 1rem;
+        }
+
+        .localizacao h2 {
+            color: var(--branco);
+            margin-bottom: 1rem;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+            font-size: 1.5rem;
+        }
+
+        .btn-mapa {
+            display: inline-block;
+            background: var(--amarelo-estrela);
+            color: var(--texto-escuro);
+            text-decoration: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+            border: 3px solid var(--branco);
+        }
+
+        .btn-mapa:hover {
+            transform: scale(1.05);
+            background: #ffcc00;
+        }
+
+        /* --- ADMIN PANEL (OCULTO) --- */
+        #admin-panel {
+            display: none;
+            background: var(--branco);
+            width: 95%;
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            border: 4px solid #d32f2f;
+            position: relative;
+            z-index: 10;
+        }
+
+        #admin-panel h2 {
+            color: #d32f2f;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        th, td {
+            padding: 0.8rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #f4f4f4;
+            font-family: 'Fredoka', sans-serif;
+            color: var(--roxo-magico);
+        }
+
+        tr:hover {
+            background: #f9f9f9;
+        }
+
+        .total-convidados {
+            margin-top: 1rem;
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-align: right;
+        }
+
+        /* --- RESPONSIVIDADE --- */
+        @media (max-width: 600px) {
+            .titulo-principal { font-size: 2.5rem; }
+            .subtitulo { font-size: 1.8rem; }
+            .radio-group { flex-direction: column; }
+            .container-formulario { padding: 1.5rem; }
+            table { display: block; overflow-x: auto; white-space: nowrap; }
+        }
     </style>
 </head>
 <body>
-<div class="container">
-    <div class="header">
-        <div class="logo">
-            <img src="logo pdq.png" alt="PDQ Poker" onerror="this.style.display='none'">
-        </div>
-        <div class="title">📜 POKER DE QUINTA 📜</div>
-        <div class="subtitle">Gerador de código Poker de Quinta | Rebuys · Add-ons </div>
+
+    <!-- Fundo Animado -->
+    <div class="background-animations">
+        <span class="floating-emoji">🎈</span>
+        <span class="floating-emoji">⭐</span>
+        <span class="floating-emoji">✨</span>
+        <span class="floating-emoji">🎈</span>
+        <span class="floating-emoji">🌟</span>
+        <span class="floating-emoji">🎉</span>
+        <span class="floating-emoji">✨</span>
+        
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
     </div>
 
-    <div class="main-content">
-        <div class="card">
-            <div class="card-title">
-                📋 DADOS DO TORNEIO
-            </div>
-            <div class="csv-area">
-                <textarea id="csvInput" placeholder="Cole os dados (CSV)&#10;Formato: Nome;Rebuys;Addons;UUID (opcional)&#10;&#10;Exemplo:&#10;Gaspar;0;2;1806768e-837c-485a-8e96-f1a12a5286d0&#10;Matheus;1;1;5bb1108a-0930-4dec-bb10-7af73f10b43f&#10;Diego;0;1;dfc69d93-a845-4e62-8fe2-0b058ff7e144"></textarea>
-            </div>
-            <div class="btn-group">
-                <button class="btn-info" onclick="importCSV()">📥 IMPORTAR CSV</button>
-                <button class="btn-danger" onclick="clearAll()">🗑️ LIMPAR</button>
-                <button class="btn-success" onclick="fetchOnlineData()">🌐 BUSCAR DADOS</button>
-            </div>
-            <div class="rake-config">
-                <label>💰 Rake:</label>
-                <input type="number" id="rakeValue" value="0,00" step="10" min="0" placeholder="Rake em R$">
-                <small style="color:#aaa;">Valor para despesas (Janta, Luck, Dealer, etc...) ([valor])</small>
-            </div>
-            <div id="status" class="status"></div>
-
-            <div class="card-title" style="margin-top:20px;">🏆 MELHOR MÃO (ADD-ON GRÁTIS)</div>
-            <div class="best-hand-selector" id="bestHandSelector" style="display: none;">
-                <label>⭐ Selecione quem ganhou add-on grátis (</label>
-                <select id="bestHandPlayer" onchange="updateBestHand()">
-                    <option value="">-- Nenhum --</option>
-                </select>
-            </div>
-
-            <div class="card-title" style="margin-top:10px;">👥 LISTA DE JOGADORES</div>
-            <div id="previewList" class="players-list">
-                <div style="text-align:center; color:#aaa; padding:40px;">Nenhum jogador carregado</div>
-            </div>
-        </div>
-
-        <div class="card">
-            <div class="card-title">📜 CÓDIGO FINAL (SOBREPOR)</div>
-            <div class="btn-group">
-                <button class="btn-primary" id="generateBtn" disabled onclick="generateFinalCode()">⚙️ GERAR CÓDIGO</button>
-                <button class="btn-success" id="copyBtn" disabled onclick="copyFinalCode()">📋 COPIAR CÓDIGO</button>
-            </div>
-            <pre id="codeOutput">Aguardando importação de jogadores...</pre>
-        </div>
-    </div>
-</div>
-
-<script>
-    // --------------------------------------------------------------
-    // CONSTANTES FIXAS
-    // --------------------------------------------------------------
-    const BUYIN_FEE = 100;
-    const REBUY_FEE = 30;
-    const ADDON_FEE_NORMAL = 50;
-    const ADDON_FEE_ZERO = 0;
-    const CHIPS_PER_BUYIN = 15000;
-    const CHIPS_PER_ADDON = 50000;
-    const ADDON_ROUND_LAST = 10;   // add-on disponível até round 10
-    const REBUY_LAST_ROUND = 10;    // rebuys até round 10
-
-    const BUYIN_TIMESTAMP = 1776803009249;
-    const REBUY_TIMESTAMP = 1776803010000;
-    const ADDON_TIMESTAMP = 1776803020000;
-
-    const ORGANIZACAO_LIST = ['Gaspar', 'Matheus', 'Ricardo Linhares', 'Diego'];
-    const REMOTE_CSV_URL = 'https://pokerdequinta.github.io/siteversao2/';
-
-    // --------------------------------------------------------------
-    // TEMPLATE BASE COM ESTRUTURA COMPLETA (incluindo layout e níveis)
-    // --------------------------------------------------------------
-    const BASE_TEMPLATE = `{ V: "3.7.2", T: new Tournament({UUID: "1806768e-837c-485a-8e96-f1a12a5286d0", Title: "POKER DE QUINTA TEMPORADA 2026", Description: "", Notes: "POKER DE QUINTA TEMPORADA 2026", Financials: new FinancialConfig({Buyins: new BuyConfig({Allow: false, Profiles: [new FeeProfile({Name: "Master", Enabled: true, AllowChange: true, Fee: 100, Rake: new PerPlayerRake([0]), Chips: 15000, Points: 0, BountyChipCost: 0})], DefIndex: 0, LastRound: 0, MaxPerPlayer: 0, MaxTotal: 0, MinPlayers: 0}), AddOns: new BuyConfig({Allow: true, Profiles: [new FeeProfile({Name: "Master", Enabled: true, AllowChange: true, Fee: 50, Rake: new PerPlayerRake([0]), Chips: 50000, Points: 0, BountyChipCost: 0}), new FeeProfile({Name: "ORGANIZACAO", Enabled: true, AllowChange: true, Fee: 0, Rake: new PerPlayerRake([0]), Chips: 50000, Points: 0, BountyChipCost: 0})], DefIndex: 0, LastRound: 10, MaxPerPlayer: 0, MaxTotal: 0, MinPlayers: 0}), Rebuys: new BuyConfig({Allow: true, Profiles: [new FeeProfile({Name: "Master", Enabled: true, AllowChange: true, Fee: 30, Rake: new PerPlayerRake([0]), Chips: 15000, Points: 0, BountyChipCost: 0})], DefIndex: 0, LastRound: 10, MaxPerPlayer: 0, MaxTotal: 0, MinPlayers: 0}), FixedRake: new FixedRakeConfig({Type: 0, Real: new PerPlayerRake([RAKE_VALUE_PLACEHOLDER]), Percent: new PerPlayerRake([0]), Round: 0, RoundToNearest: 1}), HouseContribution: 0, GuaranteedPot: 0, TotalChipsAdjustment: 0, PointsForHit: 0, PointsForPlaying: new UserFormula({Text: "", Strict: false}), UseBounties: false, RestrictedBounty: false, AllowInTourneyRebuys: true, AllowRebuyOverrideAfterBustout: true}), Players: new GamePlayers({Players: Map.from([PLAYERS_PLACEHOLDER]), Chops: new GameChops({Chops: []}), Config: new GamePlayersConfig({TrackPlayers: true, NumberOfEntries: 0, NumberOfPlayers: 0, NumberOfRebuys: 0, NumberOfAddOns: 0, FullCreditHit: false})}), Levels: new GameLevels({Levels: [new GameRound({Minutes: 15, SmallBlind: 100, BigBlind: 200, Ante: 0, GameType: 2, GameName: "Texas Hold 'Em", Tokens: new TokenOverrides({Tokens: Map.from([])}), Limits: [100,200,0,0,0,0,0,0], Notes: ""}), new GameRound({Minutes: 15, SmallBlind: 100, BigBlind: 300, Ante: 0, GameType: 2, GameName: "Texas Hold 'Em", Tokens: new TokenOverrides({Tokens: Map.from([])}), Limits: [200,400,0,0,0,0,0,0], Notes: ""}), new GameRound({Minutes: 15, SmallBlind: 200, BigBlind: 400, Ante: 0, GameType: 2, GameName: "Texas Hold 'Em", Tokens: new TokenOverrides({Tokens: Map.from([])}), Limits: [400,800,0,0,0,0,0,0], Notes: ""}), new GameRound({Minutes: 15, SmallBlind: 300, BigBlind: 600, Ante: 0, GameType: 2, GameName: "Texas Hold 'Em", Tokens: new TokenOverrides({Tokens: Map.from([])}), Limits: [800,1600,0,0,0,0,0,0], Notes: ""}), new GameRound({Minutes: 15, SmallBlind: 400, BigBlind: 800, Ante: 0, GameType: 2, GameName: "Texas Hold 'Em", Tokens: new TokenOverrides({Tokens: Map.from([])}), Limits: [1600,3200,0,0,0,0,0,0], Notes: ""}), new GameRound({Minutes: 15, SmallBlind: 500, BigBlind: 1000, Ante: 0, GameType: 2, GameName: "Texas Hold 'Em", Tokens: new TokenOverrides({Tokens: Map.from([])}), Limits: [3200,6400,0,0,0,0,0,0], Notes: ""}), new GameRound({Minutes: 15, SmallBlind: 600, BigBlind: 1200, Ante: 0, GameType: 2, GameName: "Texas Hold 'Em", Tokens: new TokenOverrides({Tokens: Map.from([])}), Limits: [6400,12800,0,0,0,0,0,0], Notes: ""}), new GameRound({Minutes: 15, SmallBlind: 700, BigBlind: 1400, Ante: 0, GameType: 2, GameName: "Texas Hold 'Em", Tokens: new TokenOverrides({Tokens: Map.from([])}), Limits: [12800,25600,0,0,0,0,0,0], Notes: ""}), new GameRound({Minutes: 15, SmallBlind: 800, BigBlind: 1600, Ante: 0, GameType: 2, GameName: "Texas Hold 'Em", Tokens: new TokenOverrides({Tokens: Map.from([])}), Limits: [25600,51200,0,0,0,0,0,0], Notes: ""}), new GameRound({Minutes: 15, SmallBlind: 1000, BigBlind: 2000, Ante: 0, GameType: 2, GameName: "Texas Hold 'Em", Tokens: new TokenOverrides({Tokens: Map.from([])}), Limits: [51200,102400,0,0,0,0,0,0], Notes: ""}), new GameBreak({Minutes: 90, Tokens: new TokenOverrides({Tokens: Map.from([])}), ChipUp: false, Notes: ""}), new GameRound({Minutes: 12, SmallBlind: 1500, BigBlind: 3000, Ante: 3000, GameType: 2, GameName: "Texas Hold 'Em", Tokens: new TokenOverrides({Tokens: Map.from([])}), Limits: [102400,204800,0,0,0,0,0,0], Notes: ""}), new GameRound({Minutes: 12, SmallBlind: 2000, BigBlind: 4000, Ante: 4000, GameType: 2, GameName: "Texas Hold 'Em", Tokens: new TokenOverrides({Tokens: Map.from([])}), Limits: [204800,409600,0,0,0,0,0,0], Notes: ""}), new GameRound({Minutes: 12, SmallBlind: 2500, BigBlind: 5000, Ante: 5000, GameType: 2, GameName: "Texas Hold 'Em", Tokens: new TokenOverrides({Tokens: Map.from([])}), Limits: [409600,819200,0,0,0,0,0,0], Notes: ""}), new GameRound({Minutes: 12, SmallBlind: 3000, BigBlind: 6000, Ante: 6000, GameType: 2, GameName: "Texas Hold 'Em", Tokens: new TokenOverrides({Tokens: Map.from([])}), Limits: [819200,1638400,0,0,0,0,0,0], Notes: ""}), new GameRound({Minutes: 12, SmallBlind: 4000, BigBlind: 8000, Ante: 8000, GameType: 2, GameName: "Texas Hold 'Em", Tokens: new TokenOverrides({Tokens: Map.from([])}), Limits: [1638400,3276800,0,0,0,0,0,0], Notes: ""}), new GameRound({Minutes: 12, SmallBlind: 5000, BigBlind: 10000, Ante: 10000, GameType: 2, GameName: "Texas Hold 'Em", Tokens: new TokenOverrides({Tokens: Map.from([])}), Limits: [3276800,6553600,0,0,0,0,0,0], Notes: ""}), new GameRound({Minutes: 12, SmallBlind: 6000, BigBlind: 12000, Ante: 12000, GameType: 2, GameName: "Texas Hold 'Em", Tokens: new TokenOverrides({Tokens: Map.from([])}), Limits: [6553600,13107200,0,0,0,0,0,0], Notes: ""}), new GameRound({Minutes: 12, SmallBlind: 7000, BigBlind: 14000, Ante: 14000, GameType: 2, GameName: "Texas Hold 'Em", Tokens: new TokenOverrides({Tokens: Map.from([])}), Limits: [13107200,26214400,0,0,0,0,0,0], Notes: ""}), new GameRound({Minutes: 10, SmallBlind: 10000, BigBlind: 20000, Ante: 20000, GameType: 2, GameName: "Texas Hold 'Em", Tokens: new TokenOverrides({Tokens: Map.from([])}), Limits: [26214400,52428800,0,0,0,0,0,0], Notes: ""}), new GameRound({Minutes: 10, SmallBlind: 15000, BigBlind: 30000, Ante: 30000, GameType: 2, GameName: "Texas Hold 'Em", Tokens: new TokenOverrides({Tokens: Map.from([])}), Limits: [52428800,104857600,0,0,0,0,0,0], Notes: ""}) ]}), Prizes: new GamePrizes({Prizes: [new GamePrize({Description: "1° LUGAR", Type: 0, Recipient: 1, AmountType: 0, Amount: 36, Adjustment: 0, ShareRemainder: true, Points: 0, AwardedToPlayers: [], SharedRemainder: 0, CalculatedAmount: 0, CalculatedPoints: 0, EstimatedAmount: 0, EstimatedSharedRemainder: 0, Display: true, Lock: false}), new GamePrize({Description: "2° LUGAR", Type: 0, Recipient: 2, AmountType: 0, Amount: 26, Adjustment: 0, ShareRemainder: false, Points: 0, AwardedToPlayers: [], SharedRemainder: 0, CalculatedAmount: 0, CalculatedPoints: 0, EstimatedAmount: 0, EstimatedSharedRemainder: 0, Display: true, Lock: false}), new GamePrize({Description: "3° LUGAR", Type: 0, Recipient: 3, AmountType: 0, Amount: 19, Adjustment: 0, ShareRemainder: false, Points: 0, AwardedToPlayers: [], SharedRemainder: 0, CalculatedAmount: 0, CalculatedPoints: 0, EstimatedAmount: 0, EstimatedSharedRemainder: 0, Display: true, Lock: false}), new GamePrize({Description: "4° LUGAR", Type: 0, Recipient: 4, AmountType: 0, Amount: 12, Adjustment: 0, ShareRemainder: false, Points: 0, AwardedToPlayers: [], SharedRemainder: 0, CalculatedAmount: 0, CalculatedPoints: 0, EstimatedAmount: 0, EstimatedSharedRemainder: 0, Display: true, Lock: false}), new GamePrize({Description: "5° LUGAR", Type: 0, Recipient: 5, AmountType: 0, Amount: 7, Adjustment: 0, ShareRemainder: false, Points: 0, AwardedToPlayers: [], SharedRemainder: 0, CalculatedAmount: 0, CalculatedPoints: 0, EstimatedAmount: 0, EstimatedSharedRemainder: 0, Display: true, Lock: false})], RoundPrizes: 3, RoundToNearest: 5, EstimatedPotInfo: new EstimatedPotData({UseEstimatedPot: false, EstimatedPot: 0, CalculateEstimatedPot: false, NumberOfBuyins: 0, NumberOfRebuys: 0, NumberOfAddOns: 0, CalculatedPot: 0, ShowEstimatedPot: false}), Automatic: false, AutomaticAtTop: true}), Chips: new GameChips({Chips: [new GameChip({ChipID: "1", Label: "White", ImagePath: "images\\\\chip_white.gif", Value: 100, Use: true, PerPlayer: 0}), new GameChip({ChipID: "2", Label: "Red", ImagePath: "images\\\\chip_red.gif", Value: 500, Use: true, PerPlayer: 0}), new GameChip({ChipID: "3", Label: "Blue", ImagePath: "images\\\\chip_blue.gif", Value: 1000, Use: true, PerPlayer: 0}), new GameChip({ChipID: "4", Label: "Black", ImagePath: "images\\\\chip_black.gif", Value: 5000, Use: true, PerPlayer: 0})], ChipSets: [new ChipSet({Name: "Main Set", ChipCounts: Map.from([["1", 120], ["2", 180], ["3", 120], ["4", 80]])})]}), Tables: new GameTables({AutoSuggestMovements: true, MaxPlayerDisparity: 1, Tables: [new GameTable({Name: "MESA PRETA", NumberOfSeats: SEATS_PLACEHOLDER, Seats: [SEATS_ARRAY_PLACEHOLDER], Locks: [LOCKS_ARRAY_PLACEHOLDER], DealerButtonSeat: 0, UUID: "dfc69d93-a845-4e62-8fe2-0b058ff7e144"})], BalanceAlgorithm: 0, RandomizeFinalTable: true, LastPlayerMove: new PlayerMovement({Time: 1776803079458, Moves: []}), UnavailableSeats: Map.from([]), CollapseFirstTables: [], CollapseLastTables: [], CollapseFirstInOrder: false, CollapseLastInOrder: false, SeatPlayersCloseToHome: false, CanSeatUnpaidPlayers: false, AutoAcceptMovementSuggestions: false}), History: new GameHistory({History: []}), StartTime: 1776778018114, EndTime: 1777081306713, CurrentPeriodDuration: 900, AccumulatedSeconds: 0, ClockRunning: false, Countdown: 0, CountdownSeconds: 0, CountdownTime: 0, CurrentLevel: 0, Events: new GameEvents({Sounds: [], Events: [], MsgPropSets: Map.from([]), DefMsgDuration: 7}), LastModified: 0, Rules: new GameRules({Tokens: new TokenOverrides({Tokens: Map.from([])})})}), L: { V: "3.7.2", L: new LO.Layout({ScreenBox: new LO.ScreenBox({Contents: Map.from([])}), ScreenSets: new LO.ScreenSets({Sets: []}), GlobalProps: new LO.GlobalProps({Contents: Map.from([])}), CellBox: new LO.CellBox({Contents: Map.from([])}), BannerSets: new LO.BannerSets({Contents: Map.from([])}), OtherProps: new LO.OtherProps({Properties: Map.from([])}), Tokens: new TokenOverrides({Tokens: Map.from([])}), Settings: new LO.LayoutSettings({OptimalRes: new Dimension({Width: 1024, Height: 768})})}) } }`;
-
-    // Script para forçar o torneio a começar no nível 11 e preservar a estrutura de blinds
-    const SCRIPT_INJECTION = `
-// --- SCRIPT DE INJEÇÃO PARA REINICIAR NO NÍVEL 11 E PRESERVAR BLINDS ---
-(function() {
-    try {
-        // Espera o torneio ser carregado
-        var checkTournament = setInterval(function() {
-            if (typeof tournament !== 'undefined' && tournament) {
-                clearInterval(checkTournament);
-                // Força o nível atual para 11 (índice 10, pois começa em 0)
-                tournament.setCurrentLevel(10);
-                // Reinicia o cronômetro do nível
-                tournament.resetLevelTimer();
-                // Garante que as estruturas de blinds não sejam alteradas
-                tournament.getLevels().recalcChipValues();
-                console.log("✅ Torneio reiniciado no Nível 11 com estrutura de blinds preservada!");
-            }
-        }, 100);
-    } catch(e) {
-        console.error("Erro ao tentar reiniciar no nível 11:", e);
-    }
-})();`;
-
-    let importedPlayers = [];
-    let bestHandUUID = null;
-
-    function showStatus(msg, type) {
-        const div = document.getElementById('status');
-        div.textContent = msg;
-        div.className = `status ${type}`;
-        setTimeout(() => { if(div) div.className = 'status'; }, 4000);
-    }
-
-    function generateUUID() {
-        return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
-            const r = Math.random() * 16 | 0;
-            const v = c === 'x' ? r : (r & 0x3 | 0x8);
-            return v.toString(16);
-        });
-    }
-
-    function isOrganizacao(name) {
-        return ORGANIZACAO_LIST.some(n => n.toLowerCase() === name.trim().toLowerCase());
-    }
-
-    function updateBestHand() {
-        const sel = document.getElementById('bestHandPlayer');
-        bestHandUUID = sel.value || null;
-        displayPreview();
-    }
-
-    function displayPreview() {
-        const container = document.getElementById('previewList');
-        if(!importedPlayers.length) {
-            container.innerHTML = '<div style="text-align:center;color:#aaa;padding:20px;">Nenhum jogador</div>';
-            document.getElementById('bestHandSelector').style.display = 'none';
-            return;
-        }
-        document.getElementById('bestHandSelector').style.display = 'block';
-        const totalEntries = importedPlayers.length;
-        const totalRebuys = importedPlayers.reduce((s,p)=>s+p.rebuys,0);
-        const totalAddons = importedPlayers.reduce((s,p)=>s+p.addons,0);
-        container.innerHTML = `<div class="total-summary">🎯 ${totalEntries} jogadores | 🔁 ${totalRebuys} rebuys | 💰 ${totalAddons} add-ons</div>`;
-        importedPlayers.forEach(p => {
-            const isBest = (bestHandUUID === p.uuid);
-            container.innerHTML += `
-            <div class="player-card ${isBest ? 'best-hand' : ''}">
-                <div class="player-name">${escapeHtml(p.nickname)} ${isBest ? '<span class="profile-badge best-hand">🏆 MELHOR MÃO 🏆</span>' : ''}</div>
-                <div class="player-controls">
-                    <div class="control-group"><label>🔁 Rebuys</label><button class="minus" onclick="modRebuys('${p.uuid}', -1)">-</button><span id="reb-${p.uuid}">${p.rebuys}</span><button onclick="modRebuys('${p.uuid}', 1)">+</button></div>
-                    <div class="control-group"><label>💰 Add-ons</label><button class="minus" onclick="modAddons('${p.uuid}', -1)">-</button><span id="ad-${p.uuid}">${p.addons}</span><button onclick="modAddons('${p.uuid}', 1)">+</button></div>
+    <div class="content-wrapper">
+        <!-- Cabeçalho -->
+        <header>
+            <h1 class="titulo-principal">Flávia e Renato</h1>
+            <h2 class="subtitulo">✨ 5 Anos ✨</h2>
+            
+            <!-- NOVO CARD DE DETALHES -->
+            <div class="card-detalhes">
+                <div class="card-header">
+                    <h3>🎟️ Detalhes da Festa</h3>
                 </div>
-            </div>`;
+                <div class="card-body">
+                    <div class="info-item">
+                        <div class="icon-box">📅</div>
+                        <div class="info-text">
+                            <span class="label">Data</span>
+                            <span class="value destaque">09 de Janeiro</span>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="icon-box">⏰</div>
+                        <div class="info-text">
+                            <span class="label">Horário</span>
+                            <span class="value">A partir das 14h</span>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="icon-box">📍</div>
+                        <div class="info-text">
+                            <span class="label">Local</span>
+                            <span class="value">Associação Brasil</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    ⚠️ Confirme sua presença até 03/01
+                </div>
+            </div>
+            <!-- FIM DO NOVO CARD -->
+
+        </header>
+
+        <!-- Foto do Convite -->
+        <!-- IMPORTANTE: Substitua o src="foto-aniversario.jpg" pelo caminho correto da sua imagem -->
+        <div class="foto-convite-container">
+            <img src="foto-aniversario.jpg" alt="Convite Flávia e Renato" class="foto-convite" onerror="this.src=''">
+        </div>
+
+        <!-- Formulário de Confirmação -->
+        <section class="container-formulario" id="secao-rsvp">
+            <h2>Confirme sua Presença! 🎈</h2>
+            <form id="form-rsvp">
+                <div class="form-group">
+                    <label for="nome">Nome Completo:</label>
+                    <input type="text" id="nome" name="nome" placeholder="Digite o nome do convidado" required>
+                </div>
+
+                <div class="form-group">
+                    <label>O convidado é:</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="tipo" value="Criança" required> 🧸 Criança
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="tipo" value="Adulto" required> 👨‍👩‍👧 Adulto
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="telefone">Telefone do Responsável:</label>
+                    <input type="tel" id="telefone" name="telefone" placeholder="(41) 99999-9999" required>
+                </div>
+
+                <button type="submit" class="btn-confirmar">Confirmar Presença ✅</button>
+            </form>
+            <div class="mensagem-sucesso" id="msg-sucesso">
+                🎉 Presença confirmada com sucesso! Esperamos você lá!
+            </div>
+        </section>
+
+        <!-- Localização -->
+        <section class="localizacao">
+            <h2>Onde será a festa?</h2>
+            <p style="color: white; margin-bottom: 1rem; font-weight: bold; text-shadow: 1px 1px 2px black;">Clube Associação Brasil | Campo de Santana</p>
+            <!-- Link do Google Maps exatamente como solicitado -->
+            <a href="https://www.google.com/maps/dir//Associa%C3%A7%C3%A3o+Brasil+%7C+Clube+de+Campo+em+Curitiba,+BR-116,+25600+-+Campo+de+Santana,+Curitiba+-+PR,+82590-100/@-25.4677022,-49.2942842,15z/data=!4m8!4m7!1m0!1m5!1m1!1s0x94dcfb4d91f60285:0xb3f8239085be9cb5!2m2!1d-49.3113787!2d-25.5718253?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="btn-mapa">
+                📍 Abrir no Google Maps
+            </a>
+        </section>
+    </div>
+
+    <!-- PAINEL ADMIN OCULTO (Acesso via URL: seusite.com/#admin) -->
+    <section id="admin-panel">
+        <h2>🔒 Painel dos Pais - Lista de Convidados</h2>
+        <p style="text-align: center; margin-bottom: 1rem;">Atualizado em tempo real via Firebase.</p>
+        
+        <table id="tabela-convidados">
+            <thead>
+                <tr>
+                    <th>Nome Completo</th>
+                    <th>Tipo</th>
+                    <th>Telefone</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Os dados serão inseridos aqui via JavaScript -->
+            </tbody>
+        </table>
+        <div class="total-convidados" id="total-convidados">
+            Total: 0 pessoas
+        </div>
+    </section>
+
+    <!-- Firebase SDK v9 Modular -->
+    <script type="module">
+        // ==========================================
+        // 1. CONFIGURAÇÃO DO FIREBASE (SUBSTITUA AQUI)
+        // ==========================================
+        const firebaseConfig = {
+            apiKey: "SUA_API_KEY_AQUI",
+            authDomain: "SEU_PROJETO.firebaseapp.com",
+            projectId: "SEU_PROJETO_ID",
+            storageBucket: "SEU_PROJETO.appspot.com",
+            messagingSenderId: "SEU_SENDER_ID",
+            appId: "SEU_APP_ID"
+        };
+
+        // Importações do Firebase
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, collection, addDoc, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        // Inicializa o Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // ==========================================
+        // 2. LÓGICA DO FORMULÁRIO DE RSVP
+        // ==========================================
+        const form = document.getElementById('form-rsvp');
+        const msgSucesso = document.getElementById('msg-sucesso');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault(); 
+
+            const nome = document.getElementById('nome').value;
+            const tipo = document.querySelector('input[name="tipo"]:checked').value;
+            const telefone = document.getElementById('telefone').value;
+
+            const btnSubmit = form.querySelector('button');
+            btnSubmit.textContent = "Enviando...";
+            btnSubmit.disabled = true;
+
+            try {
+                await addDoc(collection(db, "convidados"), {
+                    nome: nome,
+                    tipo: tipo,
+                    telefone: telefone,
+                    dataConfirmacao: new Date()
+                });
+
+                form.style.display = 'none';
+                msgSucesso.style.display = 'block';
+            } catch (error) {
+                console.error("Erro ao salvar no Firebase: ", error);
+                alert("Ocorreu um erro ao confirmar. Tente novamente mais tarde.");
+                btnSubmit.textContent = "Confirmar Presença ✅";
+                btnSubmit.disabled = false;
+            }
         });
-        const select = document.getElementById('bestHandPlayer');
-        select.innerHTML = '<option value="">-- Nenhum --</option>';
-        importedPlayers.forEach(p => {
-            const opt = document.createElement('option');
-            opt.value = p.uuid;
-            opt.textContent = p.nickname;
-            if(bestHandUUID === p.uuid) opt.selected = true;
-            select.appendChild(opt);
-        });
-    }
 
-    window.modRebuys = (uuid, delta) => {
-        const p = importedPlayers.find(x=>x.uuid===uuid);
-        if(p) { p.rebuys = Math.max(0, p.rebuys+delta); displayPreview(); }
-    };
-    window.modAddons = (uuid, delta) => {
-        const p = importedPlayers.find(x=>x.uuid===uuid);
-        if(p) { p.addons = Math.max(0, p.addons+delta); displayPreview(); }
-    };
+        // ==========================================
+        // 3. LÓGICA DO PAINEL ADMIN (Oculto)
+        // ==========================================
+        const adminPanel = document.getElementById('admin-panel');
+        const tabelaBody = document.querySelector('#tabela-convidados tbody');
+        const totalConvidados = document.getElementById('total-convidados');
 
-    function importCSV() {
-        const raw = document.getElementById('csvInput').value;
-        if(!raw.trim()) { showStatus("Cole os dados CSV primeiro", "error"); return; }
-        const lines = raw.split(/\r?\n/);
-        const players = [];
-        for(let line of lines) {
-            if(!line.trim()) continue;
-            let sep = line.includes(';') ? ';' : ',';
-            const parts = line.split(sep);
-            if(parts.length<3) continue;
-            const nickname = parts[0].trim();
-            const rebuys = parseInt(parts[1])||0;
-            const addons = parseInt(parts[2])||0;
-            let uuid = (parts.length>3 && parts[3].trim())? parts[3].trim() : generateUUID();
-            if(nickname) players.push({ uuid, nickname, rebuys, addons, isOrganizacao: isOrganizacao(nickname) });
+        if (window.location.hash === '#admin') {
+            document.querySelector('.content-wrapper').style.display = 'none';
+            adminPanel.style.display = 'block';
+
+            async function carregarConvidados() {
+                tabelaBody.innerHTML = ''; 
+                let total = 0;
+
+                try {
+                    const querySnapshot = await getDocs(collection(db, "convidados"));
+                    querySnapshot.forEach((doc) => {
+                        const convidado = doc.data();
+                        const tr = document.createElement('tr');
+                        
+                        tr.innerHTML = `
+                            <td>${convidado.nome}</td>
+                            <td>${convidado.tipo}</td>
+                            <td>${convidado.telefone}</td>
+                        `;
+                        tabelaBody.appendChild(tr);
+                        total++;
+                    });
+
+                    totalConvidados.textContent = `Total de confirmados: ${total} pessoas`;
+                } catch (error) {
+                    console.error("Erro ao buscar dados: ", error);
+                    tabelaBody.innerHTML = '<tr><td colspan="3">Erro ao carregar os dados.</td></tr>';
+                }
+            }
+
+            carregarConvidados();
         }
-        if(!players.length) { showStatus("Nenhum jogador válido", "error"); return; }
-        importedPlayers = players;
-        bestHandUUID = null;
-        showStatus(`✅ ${players.length} jogadores importados.`, "success");
-        displayPreview();
-        document.getElementById('generateBtn').disabled = false;
-        document.getElementById('copyBtn').disabled = false;
-    }
-
-    async function fetchOnlineData() {
-        showStatus("🔄 Buscando dados remotos...", "info");
-        try {
-            const resp = await fetch(REMOTE_CSV_URL, { mode: 'cors', cache: 'no-cache' });
-            if(!resp.ok) throw new Error("Falha fetch");
-            const data = await resp.text();
-            document.getElementById('csvInput').value = data;
-            importCSV();
-            showStatus("✅ Dados importados do servidor", "success");
-        } catch(e) {
-            showStatus("⚠️ Servidor offline, insira manualmente", "error");
-        }
-    }
-
-    function clearAll() {
-        document.getElementById('csvInput').value = '';
-        importedPlayers = [];
-        bestHandUUID = null;
-        displayPreview();
-        document.getElementById('codeOutput').innerText = "Importe um CSV para gerar código...";
-        document.getElementById('generateBtn').disabled = true;
-        document.getElementById('copyBtn').disabled = true;
-        showStatus("Dados limpos", "success");
-    }
-
-    function generateFinalCode() {
-        if(!importedPlayers.length) { showStatus("Importe jogadores primeiro", "error"); return; }
-        const rake = parseInt(document.getElementById('rakeValue').value) || 0;
-        const playersEntries = [];
-        for(const p of importedPlayers) {
-            const isOrg = p.isOrganizacao;
-            const hasFreeAddon = isOrg || (bestHandUUID === p.uuid);
-            const addonProfile = hasFreeAddon ? "ORGANIZACAO" : "Master";
-            const addonFee = hasFreeAddon ? ADDON_FEE_ZERO : ADDON_FEE_NORMAL;
-            let buysArr = [`new GameBuyin({Time: ${BUYIN_TIMESTAMP}, Round: 1, Amount: ${BUYIN_FEE}, PersonalBounty: 0, Rake: new PerPlayerRake([0]), Chips: ${CHIPS_PER_BUYIN}, Points: 0, ProfileName: "Master"})`];
-            for(let i=0;i<p.rebuys;i++) buysArr.push(`new GameBuyin({Time: ${REBUY_TIMESTAMP}, Round: 1, Amount: ${REBUY_FEE}, PersonalBounty: 0, Rake: new PerPlayerRake([0]), Chips: ${CHIPS_PER_BUYIN}, Points: 0, ProfileName: "Master"})`);
-            let addonsArr = [];
-            for(let i=0;i<p.addons;i++) addonsArr.push(`new GameAddOn({Time: ${ADDON_TIMESTAMP}, Round: ${ADDON_ROUND_LAST}, Amount: ${addonFee}, Rake: new PerPlayerRake([0]), Chips: ${CHIPS_PER_ADDON}, Points: 0, ProfileName: "${addonProfile}"})`);
-            const totalChips = CHIPS_PER_BUYIN + (p.rebuys * CHIPS_PER_BUYIN) + (p.addons * CHIPS_PER_ADDON);
-            playersEntries.push(`["${p.uuid}", new GamePlayer({ UUID: "${p.uuid}", Name: new PlayerName({UUID: "${p.uuid}", Nickname: "${escapeJson(p.nickname)}", Firstname: "", Lastname: "", LastModified: 1776802998912}), Info: new PlayerInfo({UUID: "${p.uuid}", StreetAddress: "", City: "", State: "", Zipcode: "", Country: "", Phone1: "", Phone2: "", Email1: "", Email2: "", Notes: "", LastModified: 1776802998916, OptID: ""}), Buyins: [${buysArr.join(', ')}], AddOns: [${addonsArr.join(', ')}], CashAdjustment: 0, PointsAdjustment: 0, ChipCount: ${totalChips}, NumberOfTableMoves: 1, PaidInFull: true, HitsAdjustment: 0 })]`);
-        }
-        const seatsArray = importedPlayers.map(p => `"${p.uuid}"`).join(', ');
-        const locksArray = Array(importedPlayers.length).fill('undefined').join(', ');
-        let full = BASE_TEMPLATE
-            .replace(/RAKE_VALUE_PLACEHOLDER/g, rake)
-            .replace('PLAYERS_PLACEHOLDER', playersEntries.join(', '))
-            .replace('SEATS_PLACEHOLDER', importedPlayers.length)
-            .replace('SEATS_ARRAY_PLACEHOLDER', seatsArray)
-            .replace('LOCKS_ARRAY_PLACEHOLDER', locksArray);
-
-        // Adiciona o script de injeção ao final do código
-        full += SCRIPT_INJECTION;
-
-        document.getElementById('codeOutput').innerText = full;
-        showStatus(`✅ Código gerado! Rake: R$ ${rake}. O torneio iniciará no nível 11.`, "success");
-    }
-
-    function copyFinalCode() {
-        const codeElem = document.getElementById('codeOutput');
-        if(!codeElem.innerText || codeElem.innerText.includes("Aguardando")){
-            showStatus("Gere o código primeiro", "error"); return;
-        }
-        navigator.clipboard.writeText(codeElem.innerText);
-        showStatus("📋 Código copiado para área de transferência", "success");
-    }
-
-    function escapeHtml(str) { return str.replace(/[&<>]/g, function(m){if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); }
-    function escapeJson(str) { return str.replace(/"/g, '\\"'); }
-</script>
+    </script>
 </body>
 </html>
