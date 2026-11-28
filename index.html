@@ -3,7 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aniversário Flávia e Renato - 5 Anos</title>
+    <title>Aniversário dos Gemeos Flávia e Renato - 5 Anos</title>
+
+    <!-- ========================================== -->
+    <!-- CONFIGURAÇÃO PARA COMPARTILHAMENTO (WHATSAPP/REDES SOCIAIS) -->
+    <!-- ========================================== -->
+    <!-- 1. COLOQUE A URL DA FOTO DOS GÊMEOS NO 'content' DO og:image -->
+    <!-- 2. Use links diretos (que terminam em .jpg ou .png) -->
+    
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="🎉 Aniversário da Flávia e Renato - 5 Anos!">
+    <meta property="og:description" content="Venha comemorar com a gente! Dia 09/01 a partir das 14h no Clube Associação Brasil. Confirme sua presença!">
+    <meta property="og:image" content="https://github.com/pokerdequinta/fotos/blob/main/flaviarenato5anos.jpg?raw=true">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
     <!-- Fontes divertidas do Google -->
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
@@ -36,7 +50,7 @@
             position: relative;
         }
 
-        /* --- ANIMAÇÃO DE FUNDO (BRILHOS E FLUTUANTES) --- */
+        /* --- ANIMAÇÃO DE FUNDO --- */
         .background-animations {
             position: fixed;
             top: 0;
@@ -100,14 +114,77 @@
             display: flex;
             flex-direction: column;
             align-items: center;
+            padding-top: 2rem;
         }
 
-        /* --- HEADER / HERO --- */
-        header {
-            text-align: center;
-            padding: 2rem 1rem;
-            width: 100%;
+        /* =========================================
+           NOVO BANNER DE FESTA COM FOTO
+           ========================================= */
+        .banner-festa {
+            background: linear-gradient(135deg, #ffdf00, #ff8c00, #ff1493, #8a2be2);
+            background-size: 300% 300%;
+            animation: gradientBG 8s ease infinite;
+            width: 95%;
             max-width: 800px;
+            border-radius: 30px;
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.25), inset 0 0 20px rgba(255,255,255,0.5);
+            border: 5px solid var(--branco);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Efeito de brilho passando pelo banner */
+        .banner-festa::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+            transform: rotate(30deg);
+            animation: shineBanner 5s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes shineBanner {
+            0% { transform: translateX(-100%) rotate(30deg); }
+            50%, 100% { transform: translateX(100%) rotate(30deg); }
+        }
+
+        .foto-banner-container {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            border: 6px solid var(--branco);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+            overflow: hidden;
+            background: #fff;
+            z-index: 2;
+            position: relative;
+        }
+
+        .foto-banner-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .texto-banner {
+            z-index: 2;
+            position: relative;
         }
 
         .titulo-principal {
@@ -116,13 +193,15 @@
             background-size: 200% auto;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            animation: shine 3s linear infinite;
+            animation: shineText 3s linear infinite;
             margin-bottom: 0.5rem;
-            line-height: 1.2;
-            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.2));
+            line-height: 1.1;
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.4));
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
         }
 
-        @keyframes shine {
+        @keyframes shineText {
             to { background-position: 200% center; }
         }
 
@@ -130,19 +209,34 @@
             font-size: 2.5rem;
             color: var(--branco);
             text-shadow: 2px 2px 4px var(--roxo-magico);
-            margin-bottom: 1.5rem;
+            font-family: 'Fredoka', sans-serif;
         }
 
-        /* =========================================
-           NOVO CARD DE DETALHES (ESTILO CONVITE)
-           ========================================= */
+        /* Desktop Layout para o Banner */
+        @media (min-width: 600px) {
+            .banner-festa {
+                flex-direction: row;
+                justify-content: center;
+                text-align: left;
+                padding: 2.5rem;
+            }
+            .foto-banner-container {
+                width: 200px;
+                height: 200px;
+                margin-right: 2rem;
+            }
+            .titulo-principal { font-size: 4rem; }
+        }
+        /* ========================================= */
+
+        /* --- CARD DE DETALHES --- */
         .card-detalhes {
-            background: rgba(255, 255, 255, 0.85); /* Efeito de vidro */
+            background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(10px);
             border-radius: 25px;
             width: 90%;
             max-width: 420px;
-            margin: 0 auto;
+            margin: 2rem auto 0 auto;
             box-shadow: 0 15px 35px rgba(147, 112, 219, 0.3), 0 0 20px rgba(255, 215, 0, 0.4);
             border: 4px solid var(--branco);
             overflow: hidden;
@@ -187,11 +281,8 @@
             border-left: 5px solid var(--roxo-magico);
         }
 
-        .info-item:hover {
-            transform: scale(1.02);
-        }
-
-        .info-item:nth-child(2) { border-left-color: #ff69b4; } /* Cor diferente para cada */
+        .info-item:hover { transform: scale(1.02); }
+        .info-item:nth-child(2) { border-left-color: #ff69b4; }
         .info-item:nth-child(3) { border-left-color: var(--amarelo-estrela); }
 
         .icon-box {
@@ -207,11 +298,7 @@
             box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
         }
 
-        .info-text {
-            display: flex;
-            flex-direction: column;
-        }
-
+        .info-text { display: flex; flex-direction: column; }
         .info-text .label {
             font-size: 0.85rem;
             color: #888;
@@ -219,17 +306,13 @@
             font-weight: 700;
             letter-spacing: 0.5px;
         }
-
         .info-text .value {
             font-size: 1.25rem;
             font-weight: 800;
             color: var(--texto-escuro);
             font-family: 'Fredoka', sans-serif;
         }
-
-        .info-text .value.destaque {
-            color: #d32f2f;
-        }
+        .info-text .value.destaque { color: #d32f2f; }
 
         .card-footer {
             background: rgba(255, 215, 0, 0.2);
@@ -240,7 +323,6 @@
             font-size: 1rem;
             border-top: 2px dashed var(--amarelo-estrela);
         }
-        /* ========================================= */
 
         /* --- FOTO DO CONVITE --- */
         .foto-convite-container {
@@ -254,16 +336,8 @@
             transform: rotate(-1deg);
             transition: transform 0.3s;
         }
-
-        .foto-convite-container:hover {
-            transform: rotate(0deg) scale(1.02);
-        }
-
-        .foto-convite {
-            width: 100%;
-            height: auto;
-            display: block;
-        }
+        .foto-convite-container:hover { transform: rotate(0deg) scale(1.02); }
+        .foto-convite { width: 100%; height: auto; display: block; }
 
         /* --- SEÇÃO DE FORMULÁRIO --- */
         .container-formulario {
@@ -284,10 +358,7 @@
             text-align: center;
         }
 
-        .form-group {
-            margin-bottom: 1.2rem;
-        }
-
+        .form-group { margin-bottom: 1.2rem; }
         .form-group label {
             display: block;
             font-weight: bold;
@@ -305,17 +376,9 @@
             font-family: 'Nunito', sans-serif;
             transition: border-color 0.3s;
         }
+        .form-group input:focus { outline: none; border-color: var(--roxo-magico); }
 
-        .form-group input:focus {
-            outline: none;
-            border-color: var(--roxo-magico);
-        }
-
-        .radio-group {
-            display: flex;
-            gap: 1rem;
-        }
-
+        .radio-group { display: flex; gap: 1rem; }
         .radio-label {
             display: flex;
             align-items: center;
@@ -329,15 +392,8 @@
             justify-content: center;
             font-weight: bold;
         }
-
-        .radio-label input {
-            transform: scale(1.2);
-            cursor: pointer;
-        }
-
-        .radio-label:hover {
-            background: #e0e0e0;
-        }
+        .radio-label input { transform: scale(1.2); cursor: pointer; }
+        .radio-label:hover { background: #e0e0e0; }
 
         button.btn-confirmar {
             width: 100%;
@@ -354,15 +410,7 @@
             box-shadow: 0 4px 6px rgba(0,0,0,0.1);
             margin-top: 1rem;
         }
-
-        button.btn-confirmar:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
-        }
-
-        button.btn-confirmar:active {
-            transform: translateY(0);
-        }
+        button.btn-confirmar:hover { transform: translateY(-3px); box-shadow: 0 6px 12px rgba(0,0,0,0.2); }
 
         .mensagem-sucesso {
             display: none;
@@ -377,12 +425,7 @@
         }
 
         /* --- SEÇÃO LOCALIZAÇÃO --- */
-        .localizacao {
-            text-align: center;
-            margin: 1rem auto 3rem auto;
-            padding: 1rem;
-        }
-
+        .localizacao { text-align: center; margin: 1rem auto 3rem auto; padding: 1rem; }
         .localizacao h2 {
             color: var(--branco);
             margin-bottom: 1rem;
@@ -404,11 +447,7 @@
             transition: transform 0.2s;
             border: 3px solid var(--branco);
         }
-
-        .btn-mapa:hover {
-            transform: scale(1.05);
-            background: #ffcc00;
-        }
+        .btn-mapa:hover { transform: scale(1.05); background: #ffcc00; }
 
         /* --- ADMIN PANEL (OCULTO) --- */
         #admin-panel {
@@ -424,46 +463,15 @@
             position: relative;
             z-index: 10;
         }
-
-        #admin-panel h2 {
-            color: #d32f2f;
-            margin-bottom: 1rem;
-            text-align: center;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 1rem;
-        }
-
-        th, td {
-            padding: 0.8rem;
-            text-align: left;
-            border-bottom: 1px solid #ddd;
-        }
-
-        th {
-            background: #f4f4f4;
-            font-family: 'Fredoka', sans-serif;
-            color: var(--roxo-magico);
-        }
-
-        tr:hover {
-            background: #f9f9f9;
-        }
-
-        .total-convidados {
-            margin-top: 1rem;
-            font-weight: bold;
-            font-size: 1.2rem;
-            text-align: right;
-        }
+        #admin-panel h2 { color: #d32f2f; margin-bottom: 1rem; text-align: center; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        th, td { padding: 0.8rem; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #f4f4f4; font-family: 'Fredoka', sans-serif; color: var(--roxo-magico); }
+        tr:hover { background: #f9f9f9; }
+        .total-convidados { margin-top: 1rem; font-weight: bold; font-size: 1.2rem; text-align: right; }
 
         /* --- RESPONSIVIDADE --- */
         @media (max-width: 600px) {
-            .titulo-principal { font-size: 2.5rem; }
-            .subtitulo { font-size: 1.8rem; }
             .radio-group { flex-direction: column; }
             .container-formulario { padding: 1.5rem; }
             table { display: block; overflow-x: auto; white-space: nowrap; }
@@ -490,53 +498,58 @@
     </div>
 
     <div class="content-wrapper">
-        <!-- Cabeçalho -->
-        <header>
-            <h1 class="titulo-principal">Flávia e Renato</h1>
-            <h2 class="subtitulo">✨ 5 Anos ✨</h2>
-            
-            <!-- NOVO CARD DE DETALHES -->
-            <div class="card-detalhes">
-                <div class="card-header">
-                    <h3>🎟️ Detalhes da Festa</h3>
-                </div>
-                <div class="card-body">
-                    <div class="info-item">
-                        <div class="icon-box">📅</div>
-                        <div class="info-text">
-                            <span class="label">Data</span>
-                            <span class="value destaque">09 de Janeiro</span>
-                        </div>
-                    </div>
-                    
-                    <div class="info-item">
-                        <div class="icon-box">⏰</div>
-                        <div class="info-text">
-                            <span class="label">Horário</span>
-                            <span class="value">A partir das 14h</span>
-                        </div>
-                    </div>
-
-                    <div class="info-item">
-                        <div class="icon-box">📍</div>
-                        <div class="info-text">
-                            <span class="label">Local</span>
-                            <span class="value">Associação Brasil</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    ⚠️ Confirme sua presença até 03/01
-                </div>
+        
+        <!-- NOVO BANNER DE FESTA COM FOTO -->
+        <header class="banner-festa">
+            <div class="foto-banner-container">
+                <!-- COLOQUE O LINK DA FOTO DOS GÊMEOS AQUI NO SRC -->
+                <img src="https://github.com/pokerdequinta/fotos/blob/main/flaviarenato5anos.jpg?raw=true" alt="Flávia e Renato" class="foto-banner-img" onerror="this.src='https://via.placeholder.com/200/ffb6c1/ffffff?text=Foto'">
             </div>
-            <!-- FIM DO NOVO CARD -->
-
+            <div class="texto-banner">
+                <h1 class="titulo-principal">Flávia & Renato</h1>
+                <h2 class="subtitulo">✨ 5 Anos ✨</h2>
+            </div>
         </header>
 
-        <!-- Foto do Convite -->
-        <!-- IMPORTANTE: Substitua o src="foto-aniversario.jpg" pelo caminho correto da sua imagem -->
-        <div class="foto-convite-container">
-            <img src="foto-aniversario.jpg" alt="Convite Flávia e Renato" class="foto-convite" onerror="this.src='https://github.com/pokerdequinta/fotos/blob/main/flaviarenato5anos.jpg?raw=true'">
+        <!-- Card de Detalhes -->
+        <div class="card-detalhes">
+            <div class="card-header">
+                <h3>🎟️ Detalhes da Festa</h3>
+            </div>
+            <div class="card-body">
+                <div class="info-item">
+                    <div class="icon-box">📅</div>
+                    <div class="info-text">
+                        <span class="label">Data</span>
+                        <span class="value destaque">09 de Janeiro</span>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="icon-box">⏰</div>
+                    <div class="info-text">
+                        <span class="label">Horário</span>
+                        <span class="value">A partir das 14h</span>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="icon-box">📍</div>
+                    <div class="info-text">
+                        <span class="label">Local</span>
+                        <span class="value">Associação Brasil</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer">
+                ⚠️ Confirme sua presença até 03/01
+            </div>
+        </div>
+
+        <!-- Foto do Convite (Opcional, se quiser manter) -->
+        <!-- Se não quiser a foto grande aqui embaixo, pode apagar esta div -->
+        <div class="foto-convite-container" style="display: none;"> 
+            <img src="foto-aniversario.jpg" alt="Convite Flávia e Renato" class="foto-convite">
         </div>
 
         <!-- Formulário de Confirmação -->
@@ -576,7 +589,6 @@
         <section class="localizacao">
             <h2>Onde será a festa?</h2>
             <p style="color: white; margin-bottom: 1rem; font-weight: bold; text-shadow: 1px 1px 2px black;">Clube Associação Brasil | Campo de Santana</p>
-            <!-- Link do Google Maps exatamente como solicitado -->
             <a href="https://www.google.com/maps/dir//Associa%C3%A7%C3%A3o+Brasil+%7C+Clube+de+Campo+em+Curitiba,+BR-116,+25600+-+Campo+de+Santana,+Curitiba+-+PR,+82590-100/@-25.4677022,-49.2942842,15z/data=!4m8!4m7!1m0!1m5!1m1!1s0x94dcfb4d91f60285:0xb3f8239085be9cb5!2m2!1d-49.3113787!2d-25.5718253?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="btn-mapa">
                 📍 Abrir no Google Maps
             </a>
@@ -619,11 +631,9 @@
             appId: "SEU_APP_ID"
         };
 
-        // Importações do Firebase
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getFirestore, collection, addDoc, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-        // Inicializa o Firebase
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
 
