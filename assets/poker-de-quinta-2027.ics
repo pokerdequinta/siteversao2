@@ -1,0 +1,112 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Poker de Quinta//Temporada 2027//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Poker de Quinta — Temporada 2027
+X-WR-TIMEZONE:America/Sao_Paulo
+BEGIN:VEVENT
+UID:pq2027-etapa-01@pokerdequinta
+DTSTAMP:20261227T000000Z
+DTSTART;TZID=America/Sao_Paulo:20270121T200000
+DTEND;TZID=America/Sao_Paulo:20270121T235900
+SUMMARY:Poker de Quinta — Etapa 01
+DESCRIPTION:Temporada 2027 do Poker de Quinta. Consulte o site oficial para confirmar a etapa e os detalhes.
+END:VEVENT
+BEGIN:VEVENT
+UID:pq2027-etapa-02@pokerdequinta
+DTSTAMP:20261227T000000Z
+DTSTART;TZID=America/Sao_Paulo:20270225T200000
+DTEND;TZID=America/Sao_Paulo:20270225T235900
+SUMMARY:Poker de Quinta — Etapa 02
+DESCRIPTION:Temporada 2027 do Poker de Quinta. Consulte o site oficial para confirmar a etapa e os detalhes.
+END:VEVENT
+BEGIN:VEVENT
+UID:pq2027-etapa-03@pokerdequinta
+DTSTAMP:20261227T000000Z
+DTSTART;TZID=America/Sao_Paulo:20270318T200000
+DTEND;TZID=America/Sao_Paulo:20270318T235900
+SUMMARY:Poker de Quinta — Etapa 03
+DESCRIPTION:Temporada 2027 do Poker de Quinta. Consulte o site oficial para confirmar a etapa e os detalhes.
+END:VEVENT
+BEGIN:VEVENT
+UID:pq2027-etapa-04@pokerdequinta
+DTSTAMP:20261227T000000Z
+DTSTART;TZID=America/Sao_Paulo:20270429T200000
+DTEND;TZID=America/Sao_Paulo:20270429T235900
+SUMMARY:Poker de Quinta — Etapa 04
+DESCRIPTION:Temporada 2027 do Poker de Quinta. Consulte o site oficial para confirmar a etapa e os detalhes.
+END:VEVENT
+BEGIN:VEVENT
+UID:pq2027-etapa-05@pokerdequinta
+DTSTAMP:20261227T000000Z
+DTSTART;TZID=America/Sao_Paulo:20270520T200000
+DTEND;TZID=America/Sao_Paulo:20270520T235900
+SUMMARY:Poker de Quinta — Etapa 05
+DESCRIPTION:Temporada 2027 do Poker de Quinta. Consulte o site oficial para confirmar a etapa e os detalhes.
+END:VEVENT
+BEGIN:VEVENT
+UID:pq2027-etapa-06@pokerdequinta
+DTSTAMP:20261227T000000Z
+DTSTART;TZID=America/Sao_Paulo:20270624T200000
+DTEND;TZID=America/Sao_Paulo:20270624T235900
+SUMMARY:Poker de Quinta — Etapa 06
+DESCRIPTION:Temporada 2027 do Poker de Quinta. Consulte o site oficial para confirmar a etapa e os detalhes.
+END:VEVENT
+BEGIN:VEVENT
+UID:pq2027-etapa-07@pokerdequinta
+DTSTAMP:20261227T000000Z
+DTSTART;TZID=America/Sao_Paulo:20270729T200000
+DTEND;TZID=America/Sao_Paulo:20270729T235900
+SUMMARY:Poker de Quinta — Etapa 07
+DESCRIPTION:Temporada 2027 do Poker de Quinta. Consulte o site oficial para confirmar a etapa e os detalhes.
+END:VEVENT
+BEGIN:VEVENT
+UID:pq2027-etapa-08@pokerdequinta
+DTSTAMP:20261227T000000Z
+DTSTART;TZID=America/Sao_Paulo:20270826T200000
+DTEND;TZID=America/Sao_Paulo:20270826T235900
+SUMMARY:Poker de Quinta — Etapa 08
+DESCRIPTION:Temporada 2027 do Poker de Quinta. Consulte o site oficial para confirmar a etapa e os detalhes.
+END:VEVENT
+BEGIN:VEVENT
+UID:pq2027-etapa-09@pokerdequinta
+DTSTAMP:20261227T000000Z
+DTSTART;TZID=America/Sao_Paulo:20270930T200000
+DTEND;TZID=America/Sao_Paulo:20270930T235900
+SUMMARY:Poker de Quinta — Etapa 09
+DESCRIPTION:Temporada 2027 do Poker de Quinta. Consulte o site oficial para confirmar a etapa e os detalhes.
+END:VEVENT
+BEGIN:VEVENT
+UID:pq2027-etapa-10@pokerdequinta
+DTSTAMP:20261227T000000Z
+DTSTART;TZID=America/Sao_Paulo:20271014T200000
+DTEND;TZID=America/Sao_Paulo:20271014T235900
+SUMMARY:Poker de Quinta — Etapa 10
+DESCRIPTION:Temporada 2027 do Poker de Quinta. Consulte o site oficial para confirmar a etapa e os detalhes.
+END:VEVENT
+BEGIN:VEVENT
+UID:pq2027-etapa-11@pokerdequinta
+DTSTAMP:20261227T000000Z
+DTSTART;TZID=America/Sao_Paulo:20271028T200000
+DTEND;TZID=America/Sao_Paulo:20271028T235900
+SUMMARY:Poker de Quinta — Etapa 11
+DESCRIPTION:Temporada 2027 do Poker de Quinta. Consulte o site oficial para confirmar a etapa e os detalhes.
+END:VEVENT
+BEGIN:VEVENT
+UID:pq2027-etapa-12@pokerdequinta
+DTSTAMP:20261227T000000Z
+DTSTART;TZID=America/Sao_Paulo:20271125T200000
+DTEND;TZID=America/Sao_Paulo:20271125T235900
+SUMMARY:Poker de Quinta — Etapa 12
+DESCRIPTION:Temporada 2027 do Poker de Quinta. Consulte o site oficial para confirmar a etapa e os detalhes.
+END:VEVENT
+BEGIN:VEVENT
+UID:pq2027-etapa-13@pokerdequinta
+DTSTAMP:20261227T000000Z
+DTSTART;TZID=America/Sao_Paulo:20271209T200000
+DTEND;TZID=America/Sao_Paulo:20271209T235900
+SUMMARY:Poker de Quinta — Etapa 13 — Final da Temporada
+DESCRIPTION:Temporada 2027 do Poker de Quinta. Consulte o site oficial para confirmar a etapa e os detalhes.
+END:VEVENT
+END:VCALENDAR
